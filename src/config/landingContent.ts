@@ -66,7 +66,7 @@ export interface LandingContent {
 
 export const LANDING_CONTENT: LandingContent = {
   hero: {
-    brand: "Meet Deducto",
+    brand: "Meet Deducto.",
     eyebrow: "The Daily Detective Mystery for Curious Minds · Ages 9+",
     headline: "Outsmart the Mystery. Power Up Your Brain.",
     subheadline:
