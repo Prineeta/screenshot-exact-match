@@ -30,6 +30,32 @@
  */
 
 @theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-primary-glow: var(--primary-glow);
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-line: var(--ink-line);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-emerald-ink: var(--emerald-ink);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-cyan-ink: var(--cyan-ink);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-ink: var(--violet-ink);
+  --color-skin: var(--skin);
+  --color-skin-soft: var(--skin-soft);
+  --color-skin-ink: var(--skin-ink);
+  --shadow-card: var(--elev-card);
+  --shadow-lift: var(--elev-lift);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,31 +99,63 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.003 90);
+  --foreground: oklch(0.208 0.042 265.755);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.208 0.042 265.755);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.511 0.262 276.966);
+  --primary-foreground: oklch(0.985 0.003 90);
+  --primary-glow: oklch(0.606 0.25 292.717);
+  --secondary: oklch(0.962 0.018 272.314);
+  --secondary-foreground: oklch(0.398 0.195 277.366);
+  --muted: oklch(0.962 0.006 250);
+  --muted-foreground: oklch(0.446 0.043 257.281);
+  --accent: oklch(0.962 0.059 95.617);
+  --accent-foreground: oklch(0.414 0.112 45.904);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: oklch(0.915 0.012 255);
+  --input: oklch(0.87 0.016 255);
+  --ring: oklch(0.511 0.262 276.966);
+
+  /* Deep slate surfaces: header, chat terminal, digest card. */
+  --ink: oklch(0.208 0.042 265.755);
+  --ink-raised: oklch(0.279 0.041 260.031);
+  --ink-line: oklch(0.372 0.044 257.287);
+  --ink-foreground: oklch(0.984 0.003 247.858);
+  --ink-muted: oklch(0.775 0.035 256);
+
+  /* Signal colors. -soft is a tint for fills, -ink a dark shade for text on light. */
+  --amber: oklch(0.769 0.188 70.08);
+  --amber-soft: oklch(0.962 0.059 95.617);
+  --amber-ink: oklch(0.473 0.137 46.201);
+  --emerald: oklch(0.696 0.17 162.48);
+  --emerald-soft: oklch(0.95 0.052 163.051);
+  --emerald-ink: oklch(0.432 0.095 166.913);
+  --cyan: oklch(0.715 0.143 215.221);
+  --cyan-soft: oklch(0.956 0.045 203.388);
+  --cyan-ink: oklch(0.45 0.085 224.283);
+  --violet: oklch(0.606 0.25 292.717);
+  --violet-soft: oklch(0.943 0.029 294.588);
+  --violet-ink: oklch(0.432 0.232 292.759);
+
+  /* The play console's theme skin; overridden by [data-skin] below. */
+  --skin: var(--emerald);
+  --skin-soft: var(--emerald-soft);
+  --skin-ink: var(--emerald-ink);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --elev-card: 0 1px 2px oklch(0.208 0.042 265.755 / 6%), 0 12px 32px -16px oklch(0.208 0.042 265.755 / 18%);
+  --elev-lift: 0 24px 60px -24px oklch(0.511 0.262 276.966 / 45%);
+
+  --chart-1: var(--primary);
+  --chart-2: var(--emerald);
+  --chart-3: var(--amber);
+  --chart-4: var(--cyan);
+  --chart-5: var(--violet);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -106,6 +164,22 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+[data-skin="school"] {
+  --skin: var(--emerald);
+  --skin-soft: var(--emerald-soft);
+  --skin-ink: var(--emerald-ink);
+}
+[data-skin="space"] {
+  --skin: var(--violet);
+  --skin-soft: var(--violet-soft);
+  --skin-ink: var(--violet-ink);
+}
+[data-skin="cyber"] {
+  --skin: var(--cyan);
+  --skin-soft: var(--cyan-soft);
+  --skin-ink: var(--cyan-ink);
 }
 
 .dark {
@@ -152,5 +226,141 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Small mono label above headings and panels. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Chunky "pressable" edge for the kid console's buttons and cards. */
+@utility press {
+  box-shadow: 0 3px 0 0 var(--press-color, var(--border));
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--press-color, var(--border));
+  }
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+/* Faint dot grid behind dark panels. */
+@utility bg-dots {
+  background-image: radial-gradient(oklch(1 0 0 / 7%) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility animate-clue-flip {
+  animation: clue-flip 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-origin: center;
+}
+
+@utility animate-pop {
+  animation: pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+@utility animate-shake {
+  animation: shake 380ms ease both;
+}
+
+@utility animate-sparkle {
+  animation: sparkle 900ms ease-out both;
+}
+
+@utility animate-typing {
+  animation: typing 1s ease-in-out infinite;
+}
+
+@keyframes clue-flip {
+  0% {
+    transform: perspective(700px) rotateY(-95deg) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: perspective(700px) rotateY(12deg) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(700px) rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
 }

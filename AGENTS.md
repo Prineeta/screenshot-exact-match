@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All landing-page copy lives in `src/config/landingContent.ts` (`LANDING_CONTENT`); page components only lay it out. Why: copy is edited in one place.
+- Case content (setups, clues, keyword topics, solutions) lives in `src/data/scenarios.ts`; components never hard-code case text. Why: new cases need no UI change.
+- UI talks to the witness only through `askWitness` / `gradeQuestion` in `src/services/inquiryEngine.ts`; `AI_ENGINE_MODE` picks mock or live, both returning `InquiryResponse`. Why: switching engines needs zero UI changes. Energy costs come from `ENERGY_COST`, never from a model reply.
+- Game rules are pure functions in `src/state/gameLogic.ts` and parent metrics in `src/lib/parentMetrics.ts`, covered by `src/test/deducto-rules.test.ts`; `src/state/DeductoProvider.tsx` (mounted in `__root.tsx`) holds the in-memory session shared by the play and parent routes. Why: the dashboard must reflect live play across tabs.
+- The three views are routes (`/`, `/play`, `/parent`), not `src/pages` files. Why: the stack uses file-based routing.
+- Colors come from tokens in `src/styles.css` (signal colors have `-soft` and `-ink` shades; the play console's skin sets `--skin*` via `data-skin`). Why: no hard-coded color classes in components.
