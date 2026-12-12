@@ -16,9 +16,6 @@ export function SiteHeader() {
         <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
           <LogoMark className="size-9" />
           <span className="font-display text-xl font-bold tracking-tight">Deducto</span>
-          <span className="eyebrow rounded-full border border-ink-line px-2 py-0.5 text-ink-muted sm:hidden md:inline">
-            Live demo
-          </span>
         </Link>
         <nav aria-label="Demo views" className="grid w-full grid-cols-3 gap-1 rounded-full bg-ink-raised p-1 sm:flex sm:w-auto sm:items-center">
           {TABS.map((tab) => (
