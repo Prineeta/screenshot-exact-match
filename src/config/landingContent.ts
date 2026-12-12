@@ -7,7 +7,6 @@ export type LandingIcon = "compass" | "zap" | "link";
 
 export interface LandingContent {
   hero: {
-    brand: string;
     eyebrow: string;
     headline: string;
     subheadline: string;
@@ -66,9 +65,8 @@ export interface LandingContent {
 
 export const LANDING_CONTENT: LandingContent = {
   hero: {
-    brand: "Meet Deducto",
     eyebrow: "The Daily Detective Mystery for Curious Minds",
-    headline: "Outsmart the Mystery. Power Up Your Brain.",
+    headline: "Deducto: Outsmart the Mystery. Power Up Your Brain.",
     subheadline:
       "Deducto turns passive screen time into 15-minute interactive mysteries. Kids grill witnesses, weigh real evidence, and crack secrets solo or together —learning to think for themselves instead of relying on AI for answers.",
     primaryCta: "Play a Free Mystery",
