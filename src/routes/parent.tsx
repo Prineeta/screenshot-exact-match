@@ -1,5 +1,5 @@
 import { createFileRoute, ClientOnly, Link } from "@tanstack/react-router";
-import { HandHelping, Hourglass, Quote, Radio, ScanEye, Target, TrendingUp, Utensils, type LucideIcon } from "lucide-react";
+import { HandHelping, Hourglass, Lightbulb, Radio, ScanEye, Target, TrendingUp, Utensils, type LucideIcon } from "lucide-react";
 
 import { GrowthTrend, SkillRadar } from "@/components/parent/CognitiveCharts";
 import { GoalControls } from "@/components/parent/GoalControls";
@@ -96,21 +96,22 @@ function ParentDashboard() {
             </p>
           </div>
           <div className="flex flex-col gap-4">
-            <figure className="rounded-2xl border border-ink-line bg-ink-raised p-5">
-              <figcaption className="eyebrow flex items-center gap-1.5 text-ink-muted">
-                <Quote className="size-3.5" aria-hidden="true" />
-                Best question of the week
-                {report.bestQuestion.live && (
-                  <span className="rounded-full bg-emerald px-2 py-0.5 text-ink">From today</span>
-                )}
-              </figcaption>
-              <blockquote className="mt-2 font-display text-xl font-semibold leading-snug" data-testid="best-question">
-                “{report.bestQuestion.text}”
-              </blockquote>
-              <p className="mt-2 text-sm text-ink-muted">
-                Asked in {report.bestQuestion.caseTitle} · Question score {report.bestQuestion.score}/100
+            <section aria-labelledby="learning-highlight-title" className="rounded-2xl border border-ink-line bg-ink-raised p-5" data-testid="learning-highlight">
+              <p className="eyebrow flex items-center gap-1.5 text-ink-muted">
+                <Lightbulb className="size-3.5" aria-hidden="true" />
+                Critical Thinking Milestone
               </p>
-            </figure>
+              <h3 id="learning-highlight-title" className="mt-2 font-display text-xl font-semibold leading-snug">
+                Building patience before decisions.
+              </h3>
+              <p className="mt-2 text-sm text-ink-muted">
+                Learning to gather proof, question assumptions, and think things through instead of rushing to an answer.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                <span className="rounded-full bg-emerald-soft px-3 py-1.5 text-emerald-ink">Patience · {report.patience}/100</span>
+                <span className="rounded-full bg-amber-soft px-3 py-1.5 text-amber-ink">Solved without hints · {report.independence}%</span>
+              </div>
+            </section>
             <div className="rounded-2xl bg-amber p-5 text-ink">
               <p className="eyebrow flex items-center gap-1.5">
                 <Utensils className="size-3.5" aria-hidden="true" />

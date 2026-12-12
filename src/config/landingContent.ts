@@ -1,5 +1,5 @@
 /**
- * Every word on the Pitch & Overview page lives in this one object.
+ * Every word on the About Deducto page lives in this one object.
  * Edit copy here; the page components only lay it out.
  */
 
@@ -68,7 +68,7 @@ export const LANDING_CONTENT: LandingContent = {
     eyebrow: "The Daily Detective Mystery for Curious Minds · Ages 10–12",
     headline: "Outsmart the Mystery. Power Up Your Brain.",
     subheadline:
-      "Deducto turns passive scrolling into 15-minute interactive detective cases. Kids grill AI witnesses, link real evidence, and crack space and school secrets—learning to think for themselves instead of waiting for an answer.",
+      "Deducto turns passive screen time into 15-minute interactive mysteries. Kids grill witnesses, weigh real evidence, and crack secrets solo or together —learning to think for themselves instead of relying on AI for answers.",
     primaryCta: "Play a Free Mystery",
     secondaryCta: "See Parent Dashboard",
     stats: [

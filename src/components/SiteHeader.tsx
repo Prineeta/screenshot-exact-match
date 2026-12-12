@@ -4,7 +4,7 @@ import { ChartNoAxesColumn, Gamepad2, Presentation } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 
 const TABS = [
-  { to: "/", label: "Pitch & Overview", short: "Pitch", icon: Presentation },
+  { to: "/", label: "About Deducto", short: "About Deducto", icon: Presentation },
   { to: "/play", label: "Kid's Play Console", short: "Play", icon: Gamepad2 },
   { to: "/parent", label: "Parent Dashboard", short: "Parents", icon: ChartNoAxesColumn },
 ] as const;

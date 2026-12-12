@@ -37,3 +37,6 @@ use the editor.
 - Game rules are pure functions in `src/state/gameLogic.ts` and parent metrics in `src/lib/parentMetrics.ts`, covered by `src/test/deducto-rules.test.ts`; `src/state/DeductoProvider.tsx` (mounted in `__root.tsx`) holds the in-memory session shared by the play and parent routes. Why: the dashboard must reflect live play across tabs.
 - The three views are routes (`/`, `/play`, `/parent`), not `src/pages` files. Why: the stack uses file-based routing.
 - Colors come from tokens in `src/styles.css` (signal colors have `-soft` and `-ink` shades; the play console's skin sets `--skin*` via `data-skin`). Why: no hard-coded color classes in components.
+
+- Keep the legacy signal token names mapped to the approved earthy palette; all views share forest surfaces, cream and coral. Why: palette updates must remain consistent without changing game rules.
+- Parent learning highlights describe general thinking habits and display existing report scores, never invented case percentages or deductions. Why: parents need understandable, data-grounded progress.
