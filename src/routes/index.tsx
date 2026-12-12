@@ -35,11 +35,8 @@ function LandingPage() {
     <div>
       <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:pb-24 lg:pt-16">
         <div className="flex flex-col justify-center">
-          <p className="flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-coral/30 bg-coral-soft px-4 py-2 text-coral-ink">
-            <strong className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{hero.brand}</strong>
-            <span aria-hidden="true">·</span>
-            <span className="eyebrow">{hero.eyebrow}</span>
-          </p>
+          <p className="font-display text-3xl font-extrabold tracking-tight text-coral-ink sm:text-4xl">{hero.brand}</p>
+          <p className="eyebrow mt-3 w-fit rounded-full border border-coral/30 bg-coral-soft px-4 py-2 text-coral-ink">{hero.eyebrow}</p>
           <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
             {hero.headline}
           </h1>
