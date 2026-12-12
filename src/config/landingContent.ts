@@ -46,6 +46,14 @@ export interface LandingContent {
     deductoLabel: string;
     rows: { topic: string; chatbot: string; deducto: string }[];
   };
+  familyPlay: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    features: { title: string; body: string }[];
+    note: string;
+    cta: string;
+  };
   closing: {
     title: string;
     body: string;
@@ -57,12 +65,12 @@ export interface LandingContent {
 
 export const LANDING_CONTENT: LandingContent = {
   hero: {
-    eyebrow: "The anti-atrophy inquiry game · Ages 10–12",
-    headline: "Train Kids to Ask Better Questions—Before AI Thinks For Them.",
+    eyebrow: "The Daily Detective Mystery for Curious Minds · Ages 10–12",
+    headline: "Outsmart the Mystery. Power Up Your Brain.",
     subheadline:
-      "Deducto swaps passive AI answer-engines for 15-minute detective mysteries. There is no “just tell me” button: kids only win by asking smart, investigative questions and linking real evidence.",
-    primaryCta: "Launch Live Kid Demo",
-    secondaryCta: "See Parent Report",
+      "Deducto turns passive scrolling into 15-minute interactive detective cases. Kids grill AI witnesses, link real evidence, and crack space and school secrets—learning to think for themselves instead of waiting for an answer.",
+    primaryCta: "Play a Free Mystery",
+    secondaryCta: "See Parent Dashboard",
     stats: [
       { value: "15 min", label: "per mystery" },
       { value: "0", label: "instant answers" },
@@ -111,7 +119,7 @@ export const LANDING_CONTENT: LandingContent = {
   },
   comparison: {
     eyebrow: "Why parents love Deducto",
-    title: "Same screen time. Opposite effect.",
+    title: "Less scrolling. More thinking.",
     intro: "A chatbot is built to end the thinking. Deducto is built to start it.",
     rowHeader: "What happens",
     chatbotLabel: "Standard AI Chatbots",
@@ -133,6 +141,27 @@ export const LANDING_CONTENT: LandingContent = {
         deducto: "Sends weekly Brain Pulse reports",
       },
     ],
+  },
+  familyPlay: {
+    eyebrow: "Solo is fun. Together is a whole new mystery.",
+    title: "Big mysteries. Little screen time. Everyone in on the case.",
+    intro: "Turn the kitchen table into detective HQ. Play with family or friends: use one device for the clues, then look up, talk it through, and solve the puzzle together.",
+    features: [
+      {
+        title: "Pass the clues. Debate the theories.",
+        body: "Read a witness reply aloud. Take turns asking questions, challenge each other's ideas, and agree on what the evidence really proves.",
+      },
+      {
+        title: "Put the screen down. Keep thinking.",
+        body: "Pause between questions to sketch a timeline on paper or discuss a clue over dinner. The device holds the case; your team does the detective work.",
+      },
+      {
+        title: "Make game night a team effort.",
+        body: "Try Family Night in the play console. Pick detective roles and use the 45-second Team Huddle to agree on your next question—every voice counts.",
+      },
+    ],
+    note: "A little screen time, a lot of conversation. Shared leisure that gives curiosity, listening, and teamwork a place at the table.",
+    cta: "Start a Mystery Together",
   },
   closing: {
     title: "See a kid out-think the machine.",

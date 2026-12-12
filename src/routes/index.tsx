@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Compass, Link2, X, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Compass, Link2, MessageCircle, PencilLine, Users, X, Zap, type LucideIcon } from "lucide-react";
 
 import { QuestionTester } from "@/components/landing/QuestionTester";
 import { LANDING_CONTENT, type LandingIcon } from "@/config/landingContent";
@@ -9,9 +9,9 @@ import { LANDING_CONTENT, type LandingIcon } from "@/config/landingContent";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Deducto — Train kids to ask better questions" },
+      { title: `Deducto — ${LANDING_CONTENT.hero.headline}` },
       { name: "description", content: LANDING_CONTENT.hero.subheadline },
-      { property: "og:title", content: "Deducto — Train kids to ask better questions" },
+      { property: "og:title", content: `Deducto — ${LANDING_CONTENT.hero.headline}` },
       { property: "og:description", content: LANDING_CONTENT.hero.subheadline },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 const STEP_ICONS: Record<LandingIcon, LucideIcon> = { compass: Compass, zap: Zap, link: Link2 };
+const FAMILY_ICONS = [MessageCircle, PencilLine, Users];
 
 const primaryCta =
   "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground shadow-lift transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -28,13 +29,13 @@ const secondaryCta =
   "inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground px-6 py-3 text-base font-bold transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function LandingPage() {
-  const { hero, howItWorks, comparison, closing, footer } = LANDING_CONTENT;
+  const { hero, howItWorks, familyPlay, comparison, closing, footer } = LANDING_CONTENT;
 
   return (
     <div>
       <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:pb-24 lg:pt-16">
         <div className="flex flex-col justify-center">
-          <p className="eyebrow text-primary">{hero.eyebrow}</p>
+          <p className="eyebrow w-fit rounded-full border border-coral/30 bg-coral-soft px-4 py-2 text-coral-ink">{hero.eyebrow}</p>
           <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
             {hero.headline}
           </h1>
@@ -89,6 +90,36 @@ function LandingPage() {
               );
             })}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="family-play-title" className="px-4 pt-16 sm:px-6 lg:pt-20">
+        <div className="mx-auto max-w-7xl rounded-[2rem] border border-coral/30 bg-coral-soft p-6 sm:p-10 lg:p-12">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-coral-ink">{familyPlay.eyebrow}</p>
+            <h2 id="family-play-title" className="mt-3 text-3xl font-bold sm:text-4xl lg:text-5xl">{familyPlay.title}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-coral-ink">{familyPlay.intro}</p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {familyPlay.features.map((feature, index) => {
+              const Icon = FAMILY_ICONS[index] ?? Users;
+              return (
+                <article key={feature.title} className="rounded-3xl border border-coral/20 bg-card p-6 shadow-card">
+                  <span className="inline-flex size-12 -rotate-6 items-center justify-center rounded-2xl bg-coral text-foreground">
+                    <Icon className="size-6" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-xl font-bold">{feature.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{feature.body}</p>
+                </article>
+              );
+            })}
+          </div>
+          <div className="mt-8 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-2xl leading-relaxed text-coral-ink">{familyPlay.note}</p>
+            <Link to="/play" className={`${primaryCta} shrink-0`}>
+              {familyPlay.cta}<ArrowRight className="size-5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
